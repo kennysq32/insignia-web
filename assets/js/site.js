@@ -7,23 +7,36 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const store = {
-    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } },
-  };
 
-  /* ── Theme ─────────────────────────────────────────────────────────────── */
+  /* ── Decorative background video ──────────────────────────────────────── */
 
-  $$("[data-theme-toggle]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      store.set("theme", next);
-    })
-  );
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    if (!store.get("theme")) root.dataset.theme = e.matches ? "dark" : "light";
-  });
+  const backgroundVideo = $("[data-background-video]");
+  if (backgroundVideo) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = true;
+    backgroundVideo.muted = true;
+    backgroundVideo.autoplay = !reducedMotion.matches;
+
+    const syncPlayback = () => {
+      if (!reducedMotion.matches && inView && !document.hidden) {
+        backgroundVideo.play().catch(() => { /* autoplay can be blocked by the browser */ });
+      } else {
+        backgroundVideo.pause();
+      }
+    };
+    backgroundVideo.addEventListener("error", () => {
+      backgroundVideo.hidden = true;
+    }, true);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback();
+      }).observe(backgroundVideo.closest(".hero"));
+    }
+    syncPlayback();
+  }
 
   /* ── Header: mobile menu, hide-on-scroll while reading, progress ───────── */
 

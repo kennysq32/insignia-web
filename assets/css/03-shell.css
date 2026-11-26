@@ -142,6 +142,19 @@
   font-family: var(--f-serif); font-weight: 300; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3;
   color: rgba(255, 255, 255, 0.86);
 }
+.hero--video {
+  min-height: 80svh;
+  align-content: start;
+  padding-top: 96px;
+  padding-bottom: 80px;
+}
+.hero--video .hero-inner { width: min(calc(100% - 24px), 360px); gap: 12px; }
+.hero--video .hero-kicker { margin: 0; font-size: 10px; }
+.hero--video .hero-mark { gap: 10px; padding: 18px 20px; }
+.hero--video .hero-title { font-size: clamp(36px, 12vw, 60px); }
+.hero--video .hero-tagline { font-size: 14px; }
+.hero-video { pointer-events: none; }
+.hero-video[hidden] { display: none; }
 .home-books { padding-top: 8px; }
 
 .card-copy { display: grid; gap: 12px; padding: 0 8px; }

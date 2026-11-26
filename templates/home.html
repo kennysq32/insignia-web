@@ -2,9 +2,18 @@
 {% from "partials/icons.html" import icon %}
 {% from "partials/books.html" import book_grid %}
 {% block main %}
-<section class="hero">
+<section class="hero{% if site.home.hero_video %} hero--video{% endif %}">
   {% if site.home.hero_image %}
   <img class="hero-art" src="{{ site.home.hero_image }}" alt="" fetchpriority="high">
+  {% endif %}
+  {% if site.home.hero_video %}
+  <video class="hero-art hero-video" id="hero-background-video" data-background-video
+    autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+    {% if site.home.hero_image %}poster="{{ site.home.hero_image }}"{% endif %}>
+    <source src="{{ site.home.hero_video }}" type="video/mp4">
+  </video>
+  {% endif %}
+  {% if site.home.hero_image or site.home.hero_video %}
   <div class="hero-shade" aria-hidden="true"></div>
   {% endif %}
   <div class="hero-inner">
