@@ -9,11 +9,11 @@ Three visual modes share one design system:
 
 | Mode | Used for | Modelled on |
 |---|---|---|
-| **Shell** | home, novel index, gallery, films | Nothing — dot-matrix type, frosted containers, mono labels, `#F4F4F4` + one red |
+| **Shell** | home, novel index, gallery, films | Dot-matrix type, frosted containers, mono labels, charcoal and gold |
 | **Reader** | chapters, About | Medium — 680px column, 20/32 serif body, sans headings |
 | **Archive** | `/wiki/` | Wikipedia — infobox, contents sidebar, references, navboxes, categories, red links |
 
-Light and dark themes are built in (toggle in the header; follows the system by default).
+The current site uses the Mirage dark palette: charcoal `#121212`, gold `#EFAB4C`, and white. The supplied transparent logo and favicon are bundled from `assets/brand/` so they ship with the application.
 
 ---
 

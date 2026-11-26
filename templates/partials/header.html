@@ -1,7 +1,7 @@
 {% from "partials/icons.html" import icon %}
 <header class="site-header" data-header>
   <div class="header-bar frost">
-    <a class="logo" href="/" aria-label="{{ site.title }} — home">{{ site.title }}</a>
+    <a class="logo" href="/" aria-label="{{ site.title }} — home"><img class="brand-mark" src="/assets/brand/ci.png?v={{ asset_version }}" width="394" height="529" alt="" aria-hidden="true"><span>{{ site.title }}</span></a>
     <nav class="header-nav" aria-label="Primary">
       {% for item in site.nav %}
       <a class="label{% if section == item.section %} is-active{% endif %}" href="{{ item.url }}"{% if section == item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>

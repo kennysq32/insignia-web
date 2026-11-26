@@ -767,6 +767,8 @@ class Builder:
         js = "\n".join(p.read_text(encoding="utf-8") for p in sorted((ASSETS / "js").glob("*.js")))
         self.asset_version = hashlib.sha1((css + js).encode()).hexdigest()[:10]
         (self.out / "assets").mkdir(exist_ok=True)
+        if (ASSETS / "brand").is_dir():
+            shutil.copytree(ASSETS / "brand", self.out / "assets" / "brand", dirs_exist_ok=True)
         (self.out / "assets" / "site.css").write_text(self.with_base(css), encoding="utf-8")
         (self.out / "assets" / "site.js").write_text(js, encoding="utf-8")
 

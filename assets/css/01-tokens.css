@@ -1,60 +1,54 @@
-/* ==========================================================================
-   INSIGNIA — design tokens
-   Three reading modes share one system:
-     shell  → Nothing-style frames, dot-matrix type, frosted containers
-     reader → Medium-style long-form typography (novel chapters, pages)
-     wiki   → Wikipedia-style encyclopedia (the Archive)
-   Change colours and fonts here; everything else reads these variables.
-   ========================================================================== */
+/* Shared Mirage palette for the shell, reader, and archive. */
 
 @font-face {
   font-family: "Font-Lambda-Italic";
-  src: url("/fonts/lambda/Lambda-Italic.otf") format("otf");
+  src: url("/fonts/lambda/Lambda-Italic.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --brand-dark: #121212;
+  --brand-gold: #efab4c;
+  --brand-white: #ffffff;
+  --brand-logo-filter: none;
+  --bg: #121212;
+  --surface: #181818;
+  --frost: rgba(24, 24, 24, 0.88);
+  --ink: #f5f3ef;
+  --ink-2: #c5bdb1;
+  --ink-3: #b0aaa2;
+  --line: #3d3832;
+  --line-strong: #84745e;
+  --dot: rgba(239, 171, 76, 0.14);
+  --hover: rgba(239, 171, 76, 0.08);
+  --accent: #efab4c;
+  --on-accent: #121212;
+  --btn-bg: var(--accent);
+  --btn-ink: var(--on-accent);
 
-  /* Shell (Nothing) */
-  --bg: #f4f4f4;
-  --surface: #ffffff;
-  --frost: rgba(255, 255, 255, 0.8);
-  --ink: #000000;
-  --ink-2: #4a4a4a;
-  --ink-3: #8a8a8a;
-  --line: #e4e4e4;
-  --line-strong: #cdcdcd;
-  --dot: rgba(0, 0, 0, 0.2);
-  --hover: rgba(0, 0, 0, 0.05);
-  --accent: #d71921;               /* Nothing red — use sparingly */
-  --btn-bg: #040404;
-  --btn-ink: #ffffff;
+  --reader-bg: var(--bg);
+  --reader-ink: var(--ink);
+  --reader-ink-2: var(--ink-3);
+  --reader-line: var(--line);
 
-  /* Reader (Medium) */
-  --reader-bg: #ffffff;
-  --reader-ink: #242424;
-  --reader-ink-2: #6b6b6b;
-  --reader-line: #f2f2f2;
-
-  /* Archive (Wikipedia) */
-  --wiki-bg: #ffffff;
-  --wiki-ink: #202122;
-  --wiki-ink-2: #54595d;
-  --wiki-link: #3366cc;
-  --wiki-link-visited: #6b4ba1;
-  --wiki-new: #d73333;
-  --wiki-border: #a2a9b1;
-  --wiki-border-soft: #c8ccd1;
-  --wiki-box: #f8f9fa;
-  --wiki-head: #eaecf0;
-  --mp-green: #cef2e0;
-  --mp-green-edge: #a3bfb1;
-  --mp-blue: #cedff2;
-  --mp-blue-edge: #a3b0bf;
-  --navbox-title: #ccccff;
-  --navbox-group: #ddddff;
+  --wiki-bg: var(--bg);
+  --wiki-ink: var(--ink);
+  --wiki-ink-2: var(--ink-3);
+  --wiki-link: var(--accent);
+  --wiki-link-visited: #d2b07e;
+  --wiki-new: #efa397;
+  --wiki-border: var(--line-strong);
+  --wiki-border-soft: var(--line);
+  --wiki-box: var(--surface);
+  --wiki-head: #231e17;
+  --mp-green: #231e17;
+  --mp-green-edge: #645035;
+  --mp-blue: #202020;
+  --mp-blue-edge: #645035;
+  --navbox-title: #342a1c;
+  --navbox-group: #231e17;
 
   /* Type */
   --f-dot: "Doto", "Geist Mono", ui-monospace, monospace;
@@ -71,41 +65,28 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #000000;
-  --surface: #111111;
-  --frost: rgba(26, 26, 26, 0.78);
-  --ink: #ffffff;
-  --ink-2: #bdbdbd;
-  --ink-3: #7d7d7d;
-  --line: #242424;
-  --line-strong: #3a3a3a;
-  --dot: rgba(255, 255, 255, 0.2);
-  --hover: rgba(255, 255, 255, 0.07);
-  --btn-bg: #ffffff;
-  --btn-ink: #000000;
-
-  --reader-bg: #000000;
-  --reader-ink: #e6e6e6;
-  --reader-ink-2: #9a9a9a;
-  --reader-line: #262626;
-
-  --wiki-bg: #000000;
-  --wiki-ink: #eaecf0;
-  --wiki-ink-2: #a2a9b1;
-  --wiki-link: #88a3e8;
-  --wiki-link-visited: #a799cd;
-  --wiki-new: #fd7865;
-  --wiki-border: #54595d;
-  --wiki-border-soft: #3a3f45;
-  --wiki-box: #1a1d21;
-  --wiki-head: #27292d;
-  --mp-green: #1b2f27;
-  --mp-green-edge: #3a5a4b;
-  --mp-blue: #1a2839;
-  --mp-blue-edge: #3b4f69;
-  --navbox-title: #2a2a48;
-  --navbox-group: #222238;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --brand-logo-filter: invert(1);
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --frost: rgba(255, 255, 255, 0.88);
+  --ink: #24211d;
+  --ink-2: #51483d;
+  --ink-3: #6d655b;
+  --line: #ded8ce;
+  --line-strong: #99866b;
+  --dot: rgba(134, 83, 19, 0.18);
+  --hover: rgba(134, 83, 19, 0.06);
+  --accent: #865313;
+  --on-accent: #ffffff;
+  --wiki-link-visited: #775b30;
+  --wiki-new: #9e4637;
+  --wiki-head: #f3eadb;
+  --mp-green: #fbf1e1;
+  --mp-green-edge: #d8bd91;
+  --mp-blue: #f3f0e9;
+  --mp-blue-edge: #d8bd91;
+  --navbox-title: #e9d5b4;
+  --navbox-group: #fbf1e1;
 }
