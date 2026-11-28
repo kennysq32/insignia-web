@@ -14,13 +14,7 @@ body.mode-wiki { background: var(--wiki-bg); color: var(--wiki-ink); }
 }
 .wiki-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--wiki-ink); }
 .wiki-brand-mark {
-  flex: none; position: relative; width: 44px; height: 44px; border-radius: 50%;
-  background-color: var(--wiki-ink);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--wiki-bg) 60%, transparent) 1px, transparent 1.5px);
-  background-size: 6px 6px;
-}
-.wiki-brand-mark::after {
-  content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  width: auto; height: 44px;
 }
 .wiki-brand-text { display: grid; line-height: 1.15; }
 .wiki-brand-name {

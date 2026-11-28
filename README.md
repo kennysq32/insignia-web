@@ -13,7 +13,7 @@ Three visual modes share one design system:
 | **Reader** | chapters, About | Medium — 680px column, 20/32 serif body, sans headings |
 | **Archive** | `/wiki/` | Wikipedia — infobox, contents sidebar, references, navboxes, categories, red links |
 
-The current site uses the Mirage dark palette: charcoal `#121212`, gold `#EFAB4C`, and white. The supplied transparent logo and favicon are bundled from `assets/brand/` so they ship with the application.
+The current site uses the Mirage dark palette: charcoal `#121212`, gold `#EFAB4C`, and white. The supplied transparent `Mirage/ci-logo.png` is bundled as `assets/brand/ci-logo.png` and used across the site, including the Archive and timeline. The favicon embeds the same logo on charcoal. These assets ship with the application; the original Mirage folder is not needed to build or serve it.
 
 ---
 

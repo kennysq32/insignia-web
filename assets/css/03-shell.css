@@ -28,7 +28,7 @@
   font-size: 20px; letter-spacing: 0.04em; line-height: 1; text-decoration: none;
 }
 
-.brand-mark { display: block; flex: none; width: 26px; height: 35px; object-fit: contain; filter: var(--brand-logo-filter); }
+.brand-mark { display: block; flex: none; width: auto; height: 35px; object-fit: contain; filter: var(--brand-logo-filter); }
 
 .header-nav { display: flex; gap: 2px; }
 .header-nav a {
@@ -90,7 +90,7 @@
 .footer-cols a .icon { width: 14px; height: 14px; }
 .footer-about p { margin: 0; color: #c5bdb1; font-size: 14px; line-height: 1.55; max-width: 34ch; }
 .footer-identity { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
-.footer-brand-mark { width: clamp(36px, 7vw, 84px); height: auto; filter: none; }
+.footer-brand-mark { width: auto; height: clamp(48px, 9.4vw, 113px); filter: none; }
 .footer-mark {
   color: var(--brand-gold); min-width: 0;
   margin: 0;
@@ -138,7 +138,7 @@
   background: rgba(18, 18, 18, 0.88); color: var(--brand-gold);
   border: 1px solid #645035; border-radius: var(--r);
 }
-.hero-brand-mark { width: 76px; height: 102px; filter: none; }
+.hero-brand-mark { width: auto; height: 102px; filter: none; }
 .hero-title {
   margin: 0;
   font-family: "Font-Lambda-Italic", var(--f-sans); font-weight: 600;
@@ -159,7 +159,7 @@
 .hero--video .hero-inner { width: min(calc(100% - 24px), 360px); gap: 12px; }
 .hero--video .hero-kicker { margin: 0; font-size: 10px; }
 .hero--video .hero-mark { gap: 10px; padding: 18px 20px; }
-.hero--video .hero-brand-mark { width: 56px; height: 75px; }
+.hero--video .hero-brand-mark { width: auto; height: 75px; }
 .hero--video .hero-title { font-size: clamp(36px, 12vw, 60px); }
 .hero--video .hero-tagline { font-size: 14px; }
 .hero-video { pointer-events: none; }
